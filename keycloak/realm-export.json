@@ -13,6 +13,28 @@
   "ssoSessionMaxLifespan": 3600,
   "revokeRefreshToken": true,
   "refreshTokenMaxReuse": 0,
+  "roles": {
+    "realm": [
+      { "name": "USER", "description": "Consultation des commandes et d’un produit par identifiant" },
+      { "name": "ADMIN", "description": "Consultation du catalogue complet" }
+    ]
+  },
+  "users": [
+    {
+      "username": "user1",
+      "enabled": true,
+      "firstName": "Utilisateur",
+      "lastName": "Démo",
+      "realmRoles": ["USER"]
+    },
+    {
+      "username": "user2",
+      "enabled": true,
+      "firstName": "Administrateur",
+      "lastName": "Démo",
+      "realmRoles": ["USER", "ADMIN"]
+    }
+  ],
   "clients": [
     {
       "clientId": "ecom-client-ang",

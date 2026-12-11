@@ -21,3 +21,5 @@ Le fichier [`keycloak/realm-export.json`](keycloak/realm-export.json) permet d�
 | `ecom-client-ang` | Public | Authorization Code avec PKCE S256 ; origine `http://localhost:4200` |
 | `ecom-postman` | Public | Direct Access Grants et renouvellement, uniquement pour la démonstration locale |
 | `ecom-service` | Confidentiel | Client Credentials via le compte de service, sans droits sur les API |
+
+Le realm contient `user1` (`USER`) et `user2` (`USER`, `ADMIN`). Après l’import, définir un mot de passe local pour chaque compte dans **Users → Credentials**, avec **Temporary** désactivé pour permettre la démonstration du flux `password`. Le compte d’administration Keycloak est distinct de `user2` et du rôle `ADMIN` de l’application.
