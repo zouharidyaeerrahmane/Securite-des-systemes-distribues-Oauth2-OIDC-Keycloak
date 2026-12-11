@@ -1,0 +1,58 @@
+:root {
+  --ink: #142636;
+  --muted-ink: #506478;
+  --accent: #0c635e;
+  --surface: #f1f5f6;
+  --line: #dbe5e7;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.workspace-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.workspace-brand {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand-mark {
+  display: inline-grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border-radius: .65rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: .8rem;
+  letter-spacing: .045em;
+}
+
+.workspace {
+  max-width: 1140px;
+}
+
+.eyebrow {
+  font-size: .74rem;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.workspace-muted {
+  color: var(--muted-ink);
+}
+
+.home-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
