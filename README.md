@@ -32,6 +32,24 @@ L’Access Token passe de 5 à 2 minutes. La durée d’inactivité SSO passe de
 
 Pour vérifier la limite de session, j’ai ramené le maximum SSO à 10 secondes le temps d’un essai : Keycloak a limité le Refresh Token à 10 secondes et a refusé le renouvellement après l’expiration (`400 invalid_grant`). La durée maximale finale a été remise à 1 heure.
 
+### Captures de la configuration Keycloak
+
+![Console d’administration de Keycloak 19.0.3](screenshots/01-keycloak-admin.png)
+
+![Configuration du realm ecom-realm](screenshots/02-keycloak-realm.png)
+
+![Liste des utilisateurs du realm](screenshots/04-keycloak-users.png)
+
+![Liste des rôles du realm](screenshots/05-keycloak-roles.png)
+
+![Rôle USER attribué à user1](screenshots/06-keycloak-roles-user1.png)
+
+![Rôles USER et ADMIN attribués à user2](screenshots/07-keycloak-roles-user2.png)
+
+![Réglages des jetons dans Keycloak](screenshots/08-keycloak-tokens.png)
+
+![Réglages des sessions SSO dans Keycloak](screenshots/09-keycloak-sessions.png)
+
 ## 5. Tests d’authentification avec Postman
 
 Le point d’obtention des jetons est `POST http://localhost:8080/realms/ecom-realm/protocol/openid-connect/token`. Les requêtes utilisent `x-www-form-urlencoded` :
@@ -52,6 +70,14 @@ Le visualiseur de Postman a affiché les claims sans exposer les jetons bruts.
 
 Pour reproduire les requêtes : utiliser **Body → x-www-form-urlencoded** pour les trois flux, puis **Authorization → Bearer Token** avec l’Access Token pour appeler les API. Les captures ont été prises dans le client local de Postman Desktop, sans connexion à un compte.
 
+### Captures des requêtes d’authentification
+
+![Obtention de jetons avec le flux password dans Postman](screenshots/10-postman-auth-password.png)
+
+![Renouvellement des jetons dans Postman](screenshots/12-postman-refresh-token.png)
+
+![Obtention d’un jeton du compte de service dans Postman](screenshots/13-postman-client-credentials.png)
+
 ## 6. Partie 2 : Sécurisation des microservices
 
 | Requête | Autorité requise |
@@ -67,6 +93,22 @@ Inventory charge trois produits dans H2. Order charge quatre commandes qui réf�
 
 Contrôles dans Postman Desktop : [catalogue avec `user2`](screenshots/14-postman-produits.png), [produit par UUID avec `user1`](screenshots/15-postman-produit-par-id.png), [liste des commandes](screenshots/16-postman-commandes.png) et [détail de commande](screenshots/16b-postman-detail-commande.png) (`200`). La liste des produits renvoie [401 sans jeton](screenshots/17-postman-sans-jeton.png), [401 avec un jeton invalide](screenshots/18-postman-jeton-invalide.png) et [403 avec `user1`](screenshots/19-postman-role-insuffisant.png).
 
+### Captures des appels aux API
+
+![Catalogue des produits consulté avec user2](screenshots/14-postman-produits.png)
+
+![Produit consulté par UUID avec user1](screenshots/15-postman-produit-par-id.png)
+
+![Liste des commandes dans Postman](screenshots/16-postman-commandes.png)
+
+![Détail d’une commande dans Postman](screenshots/16b-postman-detail-commande.png)
+
+![Réponse 401 pour une requête sans jeton](screenshots/17-postman-sans-jeton.png)
+
+![Réponse 401 pour une requête avec un jeton invalide](screenshots/18-postman-jeton-invalide.png)
+
+![Réponse 403 pour une requête avec un rôle insuffisant](screenshots/19-postman-role-insuffisant.png)
+
 ## 7. Résultats de l’application
 
 Le frontend initialise Keycloak avec `check-sso`. Le garde redirige vers Keycloak si nécessaire, puis contrôle le rôle. L’intercepteur de la bibliothèque `keycloak-angular` ajoute le Bearer seulement sur les deux API et renouvelle le jeton avant une requête si sa durée restante est courte.
@@ -81,6 +123,19 @@ Le détail affiche les noms obtenus depuis Inventory, les prix de la commande, l
 
 Le flux Authorization Code avec PKCE `S256` a été observé dans le navigateur. Une fois le jeton proche de l’expiration, Angular a obtenu un nouveau jeton via `refresh_token` (`200`) et l’a envoyé sur l’appel suivant au détail. La déconnexion a supprimé la session Keycloak.
 
+### Captures du parcours dans l’application
+
+![Écran de connexion Keycloak](screenshots/20-angular-login.png)
+
+![Session Angular ouverte après la connexion](screenshots/26-angular-session.png)
+
+![Liste des commandes accessible avec user1](screenshots/21-angular-commandes-user.png)
+
+![Accès à la page Produits refusé pour user1](screenshots/23-angular-acces-refuse.png)
+
+![Retour à l’accueil après la déconnexion](screenshots/24-angular-deconnexion.png)
+
+![Catalogue des produits accessible avec user2](screenshots/25-angular-produits-admin.png)
 
 ## 8. Conclusion
 
