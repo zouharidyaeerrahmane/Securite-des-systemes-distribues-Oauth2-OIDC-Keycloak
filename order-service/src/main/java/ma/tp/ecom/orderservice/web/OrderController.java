@@ -2,7 +2,7 @@ package ma.tp.ecom.orderservice.web;
 
 import java.util.List;
 import ma.tp.ecom.orderservice.model.OrderResponse;
-import ma.tp.ecom.orderservice.repositories.OrderRepository;
+import ma.tp.ecom.orderservice.services.OrderQueryService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,19 +14,19 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/orders")
 @PreAuthorize("hasAuthority('USER')")
 public class OrderController {
-    private final OrderRepository repository;
+    private final OrderQueryService orders;
 
-    public OrderController(OrderRepository repository) {
-        this.repository = repository;
+    public OrderController(OrderQueryService orders) {
+        this.orders = orders;
     }
 
     @GetMapping
     public List<OrderResponse> findAll() {
-        return repository.findAllByOrderByDateDescIdAsc().stream().map(OrderResponse::from).toList();
+        return orders.findAll();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<OrderResponse> findById(@PathVariable String id) {
-        return ResponseEntity.of(repository.findById(id).map(OrderResponse::from));
+        return ResponseEntity.of(orders.findById(id));
     }
 }
