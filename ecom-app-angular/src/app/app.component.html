@@ -4,8 +4,27 @@
       <span class="brand-mark" aria-hidden="true">EC</span>
       Catalogue et commandes
     </a>
+    <div class="ms-md-auto d-flex align-items-center gap-2 flex-wrap">
+      @if (session.signedIn) {
+        <span class="fw-semibold">{{ session.username }}</span>
+        @if (session.hasRole('ADMIN')) {
+          <span class="role-label" title="Rôle administrateur">ADMIN</span>
+        }
+        @if (session.hasRole('USER')) {
+          <span class="role-label" title="Rôle utilisateur">USER</span>
+        }
+        <button class="btn btn-sm btn-outline-secondary ms-2" type="button" (click)="logout()">Déconnexion</button>
+      } @else {
+        <button class="btn btn-sm btn-accent" type="button" [disabled]="!session.available" (click)="login()">
+          Connexion
+        </button>
+      }
+    </div>
   </nav>
 </header>
 <main class="workspace container py-5">
+  @if (!session.available || authError) {
+    <p class="alert alert-warning" role="alert">{{ authError || 'Keycloak est indisponible. Relancez-le puis actualisez la page.' }}</p>
+  }
   <router-outlet></router-outlet>
 </main>

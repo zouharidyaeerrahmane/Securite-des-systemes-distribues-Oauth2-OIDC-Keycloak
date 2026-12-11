@@ -5,7 +5,9 @@
     "start": "ng serve --host localhost --port 4200",
     "build": "ng build"
   },
-  "engines": { "node": ">=20.9.0 <21" },
+  "engines": {
+    "node": ">=20.9.0 <21"
+  },
   "private": true,
   "dependencies": {
     "@angular/common": "^17.3.0",
@@ -15,6 +17,8 @@
     "@angular/platform-browser-dynamic": "^17.3.0",
     "@angular/router": "^17.3.0",
     "bootstrap": "5.3.8",
+    "keycloak-angular": "15.1.0",
+    "keycloak-js": "19.0.3",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.3"

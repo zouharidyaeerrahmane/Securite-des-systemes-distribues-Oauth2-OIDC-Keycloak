@@ -56,3 +56,29 @@ body {
   border: 1px solid var(--line);
   border-radius: 1rem;
 }
+
+.role-label {
+  padding: .2rem .45rem;
+  border-radius: .3rem;
+  background: #e4f0ef;
+  color: #12544f;
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .045em;
+}
+
+.btn-accent {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #0c635e;
+  --bs-btn-border-color: #0c635e;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #084e4a;
+  --bs-btn-hover-border-color: #084e4a;
+  --bs-btn-focus-shadow-rgb: 12, 99, 94;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #084e4a;
+  --bs-btn-active-border-color: #084e4a;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #0c635e;
+  --bs-btn-disabled-border-color: #0c635e;
+}
