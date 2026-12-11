@@ -1,0 +1,12 @@
+target/
+node_modules/
+dist/
+.angular/
+.idea/
+.vscode/
+*.iml
+*.log
+.env
+.env.*
+*.local.json
+keycloak-*/
