@@ -1,0 +1,48 @@
+<section aria-labelledby="orders-title">
+  <p class="eyebrow mb-2">Suivi des commandes</p>
+  <h1 id="orders-title" class="display-6 fw-semibold">Commandes</h1>
+  <p class="workspace-muted mb-4">Consultez les commandes et les produits associés à chacune.</p>
+
+  @if (view$ | async; as view) {
+    @switch (view.status) {
+      @case ('loading') {
+        <p role="status">Chargement des commandes…</p>
+      }
+      @case ('error') {
+        <p class="alert alert-warning" role="alert">{{ view.message }}</p>
+      }
+      @case ('ready') {
+        <div class="home-panel overflow-hidden">
+          <div class="panel-heading">
+            <h2 class="h6 mb-0">Liste des commandes</h2>
+            <span class="workspace-muted small">{{ view.data.length }} commande(s)</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <caption class="visually-hidden">Commandes enregistrées</caption>
+              <thead><tr>
+                <th scope="col">Identifiant</th><th scope="col">Date</th><th scope="col">État</th>
+                <th scope="col" class="text-end">Lignes</th><th scope="col" class="text-end">Consultation</th>
+              </tr></thead>
+              <tbody>
+                @for (order of view.data; track order.id) {
+                  <tr>
+                    <th scope="row"><code class="reference">{{ order.id }}</code></th>
+                    <td class="text-nowrap numeric">{{ order.date | date:'dd/MM/yyyy' }}</td>
+                    <td><span class="state-label" [attr.data-state]="order.state">{{ stateLabels[order.state] }}</span></td>
+                    <td class="text-end numeric">{{ order.productItems.length }}</td>
+                    <td class="text-end">
+                      <a class="btn btn-sm btn-outline-secondary" [routerLink]="['/order-details', order.id]">Détails</a>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="5" class="workspace-muted">Aucune commande.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+    }
+  }
+</section>

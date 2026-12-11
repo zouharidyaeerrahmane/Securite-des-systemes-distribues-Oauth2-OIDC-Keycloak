@@ -1,0 +1,49 @@
+<section aria-labelledby="detail-title">
+  <a class="back-link d-inline-block mb-4" routerLink="/orders">← Retour aux commandes</a>
+  <p class="eyebrow mb-2">Suivi des commandes</p>
+  <h1 id="detail-title" class="display-6 fw-semibold">Détail de la commande</h1>
+
+  @if (view$ | async; as view) {
+    @switch (view.status) {
+      @case ('loading') {
+        <p role="status">Chargement du détail…</p>
+      }
+      @case ('error') {
+        <p class="alert alert-warning" role="alert">{{ view.message }}</p>
+      }
+      @case ('ready') {
+        <dl class="d-flex flex-wrap column-gap-5 row-gap-2 mb-4 mt-3">
+          <div><dt>Identifiant</dt><dd><code class="reference">{{ view.data.id }}</code></dd></div>
+          <div><dt>Date</dt><dd class="numeric">{{ view.data.date | date:'dd/MM/yyyy' }}</dd></div>
+          <div><dt>État</dt><dd><span class="state-label" [attr.data-state]="view.data.state">{{ stateLabels[view.data.state] }}</span></dd></div>
+        </dl>
+        <div class="home-panel overflow-hidden">
+          <div class="panel-heading"><h2 class="h6 mb-0">Lignes de commande</h2></div>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <caption class="visually-hidden">Produits de la commande et montants</caption>
+              <thead><tr>
+                <th scope="col">Produit</th><th scope="col" class="text-end">Prix unitaire (DH)</th>
+                <th scope="col" class="text-end">Quantité</th><th scope="col" class="text-end">Montant (DH)</th>
+              </tr></thead>
+              <tbody>
+                @for (item of view.data.productItems; track item.id) {
+                  <tr>
+                    <td class="fw-semibold">{{ item.product.name }}</td>
+                    <td class="text-end numeric">{{ item.price | number:'1.2-2' }}</td>
+                    <td class="text-end numeric">{{ item.quantity }}</td>
+                    <td class="text-end numeric">{{ item.price * item.quantity | number:'1.2-2' }}</td>
+                  </tr>
+                }
+              </tbody>
+              <tfoot><tr>
+                <th scope="row" colspan="3" class="text-end">Total (DH)</th>
+                <td class="text-end fw-bold numeric">{{ total(view.data) | number:'1.2-2' }}</td>
+              </tr></tfoot>
+            </table>
+          </div>
+        </div>
+      }
+    }
+  }
+</section>

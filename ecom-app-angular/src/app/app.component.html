@@ -4,6 +4,16 @@
       <span class="brand-mark" aria-hidden="true">EC</span>
       Catalogue et commandes
     </a>
+    @if (session.signedIn) {
+      <div class="workspace-links d-flex gap-2 align-items-center flex-wrap ms-md-2">
+        @if (session.hasRole('ADMIN')) {
+          <a routerLink="/products" routerLinkActive="current" ariaCurrentWhenActive="page">Produits</a>
+        }
+        @if (session.hasRole('USER')) {
+          <a routerLink="/orders" routerLinkActive="current" ariaCurrentWhenActive="page">Commandes</a>
+        }
+      </div>
+    }
     <div class="ms-md-auto d-flex align-items-center gap-2 flex-wrap">
       @if (session.signedIn) {
         <span class="fw-semibold">{{ session.username }}</span>

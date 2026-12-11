@@ -1,0 +1,46 @@
+<section aria-labelledby="products-title">
+  <p class="eyebrow mb-2">Inventaire</p>
+  <h1 id="products-title" class="display-6 fw-semibold">Produits</h1>
+  <p class="workspace-muted mb-4">Le catalogue et les quantités disponibles en stock.</p>
+
+  @if (view$ | async; as view) {
+    @switch (view.status) {
+      @case ('loading') {
+        <p role="status">Chargement des produits…</p>
+      }
+      @case ('error') {
+        <p class="alert alert-warning" role="alert">{{ view.message }}</p>
+      }
+      @case ('ready') {
+        <div class="home-panel overflow-hidden">
+          <div class="panel-heading">
+            <h2 class="h6 mb-0">Catalogue</h2>
+            <span class="workspace-muted small">{{ view.data.length }} produit(s)</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <caption class="visually-hidden">Catalogue des produits</caption>
+              <thead><tr>
+                <th scope="col">Produit</th><th scope="col">Identifiant</th>
+                <th scope="col" class="text-end">Prix unitaire (DH)</th>
+                <th scope="col" class="text-end">Stock</th>
+              </tr></thead>
+              <tbody>
+                @for (product of view.data; track product.id) {
+                  <tr>
+                    <th scope="row" class="fw-semibold">{{ product.name }}</th>
+                    <td><code class="reference">{{ product.id }}</code></td>
+                    <td class="text-end numeric">{{ product.price | number:'1.2-2' }}</td>
+                    <td class="text-end numeric">{{ product.quantity }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="4" class="workspace-muted">Aucun produit.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+    }
+  }
+</section>
