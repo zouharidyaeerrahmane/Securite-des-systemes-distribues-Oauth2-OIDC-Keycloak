@@ -30,6 +30,8 @@ La [console d’administration](screenshots/01-keycloak-admin.png) confirme la v
 
 L’Access Token passe de 5 à 2 minutes. La durée d’inactivité SSO passe de 30 à 15 minutes et la durée maximale de 10 heures à 1 heure. La rotation est activée sans réutilisation du refresh token. Voir les réglages [Tokens](screenshots/08-keycloak-tokens.png) et [Sessions](screenshots/09-keycloak-sessions.png).
 
+Pour vérifier la limite de session, j’ai ramené le maximum SSO à 10 secondes le temps d’un essai : Keycloak a limité le Refresh Token à 10 secondes et a refusé le renouvellement après l’expiration (`400 invalid_grant`). La durée maximale finale a été remise à 1 heure.
+
 ## 5. Tests d’authentification avec Postman
 
 Le point d’obtention des jetons est `POST http://localhost:8080/realms/ecom-realm/protocol/openid-connect/token`. Les requêtes utilisent `x-www-form-urlencoded` :
@@ -79,36 +81,7 @@ Le détail affiche les noms obtenus depuis Inventory, les prix de la commande, l
 
 Le flux Authorization Code avec PKCE `S256` a été observé dans le navigateur. Une fois le jeton proche de l’expiration, Angular a obtenu un nouveau jeton via `refresh_token` (`200`) et l’a envoyé sur l’appel suivant au détail. La déconnexion a supprimé la session Keycloak.
 
-## 8. Exécution du projet
 
-Prérequis : Java 17 pour Keycloak 19.0.3, Java 21 pour les services, Maven 3.9 et Node.js 20.9 ou plus récent dans la série 20. Angular 17.3 utilise `keycloak-angular` 15.1.0 et `keycloak-js` 19.0.3. Les versions du TP sont anciennes : ne pas les exposer sur Internet.
-
-1. **Keycloak.** Extraire [Keycloak 19.0.3](https://github.com/keycloak/keycloak/releases/tag/19.0.3) en dehors du projet. Depuis la racine du dépôt, définir `$kc` avec le chemin de la distribution et `JAVA_HOME` avec le chemin du JDK 17 dans ce terminal :
-
-   ```powershell
-   New-Item -ItemType Directory -Force "$kc\data\import" | Out-Null
-   Copy-Item .\keycloak\realm-export.json "$kc\data\import\ecom-realm-realm.json" -Force
-   & "$kc\bin\kc.bat" start-dev --http-host=127.0.0.1 --http-port=8080 --import-realm
-   ```
-
-   À la première exécution, créer le compte administrateur sur [localhost:8080](http://localhost:8080/), ouvrir la console et définir les mots de passe de `user1` et `user2`. L’import ne remplace pas un realm qui existe déjà. Le secret client est généré par Keycloak et se lit dans **Clients → ecom-service → Credentials**.
-
-2. **Services.** Depuis la racine, avec Java 21 et Maven, exécuter `mvn clean package`. Dans deux terminaux, lancer dans cet ordre :
-
-   ```powershell
-   java -jar inventory-service/target/inventory-service-1.0.0-SNAPSHOT.jar
-   java -jar order-service/target/order-service-1.0.0-SNAPSHOT.jar
-   ```
-
-   Pour consulter exceptionnellement H2 sur la machine locale, ajouter `--spring.profiles.active=dev` à la commande du service et ouvrir `/h2-console`. Les bases en mémoire sont `jdbc:h2:mem:products` et `jdbc:h2:mem:orders`.
-
-3. **Angular.** Dans `ecom-app-angular`, lancer `npm ci` puis `npm start` et ouvrir [localhost:4200](http://localhost:4200/). `npm run build` compile le frontend.
-
-## 9. Conclusion
+## 8. Conclusion
 
 Ce TP montre la différence entre authentifier un utilisateur et autoriser une requête. Il montre aussi comment conserver ses droits lors d’un appel entre deux services, sans partager de secret avec Angular.
-
-## 10. Références
-
-- [Dépôt de Mohamed Youssfi](https://github.com/mohamedYoussfi/spring-angular-keycloak-master-IIBDCC) et démonstrations : [Keycloak](https://www.youtube.com/watch?v=GkdfhMiok3c), [Spring Boot et Angular](https://www.youtube.com/watch?v=33B_nQgQaSs), [communication interservices](https://www.youtube.com/watch?v=YQRYMKbfJTA).
-- Dépôts complémentaires consultés : [ELHAIDYousef](https://github.com/ELHAIDYousef/spring-angular-keycloak-oauth2-oidc) et [YassineBahadi](https://github.com/YassineBahadi/apps-oauth2-keycloak-angular-springboot). Aucun code ni aucune capture de ces dépôts n’a été repris.
