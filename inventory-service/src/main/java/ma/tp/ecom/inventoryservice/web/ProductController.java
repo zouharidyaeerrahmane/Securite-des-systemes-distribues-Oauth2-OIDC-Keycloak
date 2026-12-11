@@ -5,6 +5,7 @@ import ma.tp.ecom.inventoryservice.entities.Product;
 import ma.tp.ecom.inventoryservice.repositories.ProductRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,11 +21,13 @@ public class ProductController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public List<Product> findAll() {
         return repository.findAll(Sort.by("name"));
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('USER')")
     public ResponseEntity<Product> findById(@PathVariable String id) {
         return ResponseEntity.of(repository.findById(id));
     }
